@@ -92,6 +92,35 @@ body{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:#fff;overflow
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gold2),0 6px 16px #0007}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
 
+
+.lift{width:100%;height:100%;transition:transform .9s cubic-bezier(.2,1.2,.4,1)}
+.lift.up{transform:translateY(-10vh) scale(.72)}
+.splash.show{bottom:4vh}
+.slot{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 20px}
+.cabinet{background:linear-gradient(180deg,#ff5fa2,#c3247a);border-radius:20px;padding:10px 14px 16px;box-shadow:inset 0 -8px 0 #0003,0 14px 34px #0008;border:3px solid var(--gold)}
+.marquee{font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--gold);margin-bottom:8px;text-shadow:0 0 8px #f6b73c99;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.6}}
+.window{position:relative;display:flex;align-items:center;gap:6px;background:#1b1033;border-radius:12px;padding:8px 10px}
+.dollar{font-size:46px;font-weight:700;color:var(--gold);width:30px}
+.reel{width:56px;height:72px;overflow:hidden;background:linear-gradient(180deg,#ccc,#fff 30%,#fff 70%,#ccc);border-radius:8px;position:relative}
+.reelstrip{position:absolute;left:0;right:0;top:0;will-change:transform}
+.reelstrip div{height:72px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:700;color:var(--ink)}
+.reelstrip div.sym{font-size:34px}
+.payline{position:absolute;left:4px;right:4px;top:50%;height:2px;background:#ff4d5e88;pointer-events:none}
+.window.win{animation:winflash .25s steps(2) 6}
+@keyframes winflash{50%{box-shadow:0 0 0 4px var(--gold),0 0 30px var(--gold)}}
+.arm{position:relative;width:44px;height:150px;background:none;border:0;padding:0;cursor:pointer;align-self:flex-end;margin-bottom:6px}
+.arm:focus-visible{outline:3px dashed var(--gold);outline-offset:4px;border-radius:10px}
+.arm .rod{position:absolute;left:50%;bottom:24px;width:10px;height:110px;margin-left:-5px;border-radius:6px;background:linear-gradient(90deg,#999,#eee,#999);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.5,0,.5,1)}
+.arm .knob{position:absolute;left:50%;bottom:122px;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a95,#ff4d5e 50%,#a3142a);box-shadow:0 4px 10px #0007;transition:transform .35s cubic-bezier(.5,0,.5,1)}
+.arm .spinlbl{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-weight:700;font-size:15px;letter-spacing:.1em;color:var(--gold);background:#1b1033;border:2px solid var(--gold);border-radius:8px;padding:1px 6px}
+.arm:not(:disabled) .knob{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{translate:0 0}80%{translate:0 8px}}
+.arm.pull .rod{transform:scaleY(-.15)}
+.arm.pull .knob{transform:translateY(126px)}
+.arm:disabled{cursor:default}
+.btn[hidden]{display:none}
+.btn.reveal{animation:slidein .5s cubic-bezier(.2,1.3,.4,1)}
 /* ---------- Balance ---------- */
 .panel{width:min(520px,92vw);background:#ffffff12;border:1px solid #ffffff2a;border-radius:24px;padding:28px 26px 30px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 30px 80px #0008;position:relative}
 .panel h2{margin:0 0 22px;text-align:center;font-size:clamp(26px,5vw,38px)}
@@ -145,7 +174,7 @@ body{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:#fff;overflow
   <p class="hint" id="hint">Tap to open</p>
 
   <div class="card-wrap" id="cardWrap" aria-hidden="true">
-    <div class="card">
+    <div class="lift" id="lift"><div class="card">
       <div class="face front">
         <div class="brandrow">
           <!-- Logo: swap this inline SVG for <img src="logo.png" alt=""> if you have a logo file -->
@@ -163,7 +192,7 @@ body{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:#fff;overflow
           </svg>
           <div class="name">WAFFLE BUCKS<small>BIRTHDAY GIFT CARD</small></div>
         </div>
-        <div class="amount"><b>$400</b><span>Happy<br>Birthday</span></div>
+        <div class="amount"><b id="cardAmt">$???</b><span>Happy<br>Birthday</span></div>
       </div>
       <div class="face back">
         <div class="strip"></div>
@@ -171,12 +200,25 @@ body{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:#fff;overflow
         <p class="big">ONE (1) DEBT</p>
         <p>NO EXPIRATION · EXTRA SYRUP</p>
       </div>
-    </div>
+    </div></div>
   </div>
 
   <div class="splash" id="splash1" role="dialog" aria-live="polite">
-    <h1>Happy Birthday, you got <span class="money">$400 waffle bucks!</span></h1>
-    <button class="btn" id="cont">Continue</button>
+    <h1 id="headline">You got some <span class="money">waffle bucks!</span></h1>
+    <div class="slot" id="slot">
+      <div class="cabinet">
+        <div class="marquee">WAFFLE JACKPOT</div>
+        <div class="window" aria-live="polite" aria-label="Slot result">
+          <div class="dollar">$</div>
+          <div class="reel"><div class="reelstrip"></div></div>
+          <div class="reel"><div class="reelstrip"></div></div>
+          <div class="reel"><div class="reelstrip"></div></div>
+          <div class="payline"></div>
+        </div>
+      </div>
+      <button class="arm" id="arm" aria-label="Spin"><span class="rod"></span><span class="knob"></span><span class="spinlbl">SPIN</span></button>
+    </div>
+    <button class="btn" id="cont" hidden>Continue</button>
   </div>
 </section>
 
@@ -259,8 +301,42 @@ body{font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;color:#fff;overflow
     gift.style.transition = 'opacity .6s, transform .6s';
     gift.style.opacity = 0; gift.style.transform = 'translateY(30px) scale(.8)';
     await wait(900);
+    $('lift').classList.add('up');
     $('splash1').classList.add('show');
-    $('cont').focus({ preventScroll: true });
+    $('arm').focus({ preventScroll: true });
+  });
+
+
+  /* ---------- Slot machine ---------- */
+  const syms = ['7','★','2','9','♥','5','1','★','3','8','6'];
+  const finals = ['4','0','0'], H_ = 72, LOOPS = [4,5,6];
+  const strips = [...document.querySelectorAll('.reelstrip')];
+  strips.forEach((st, i) => {
+    let html = '<div>?</div>';
+    for (let l = 0; l < LOOPS[i]; l++) syms.forEach(x => html += `<div class="${/\d/.test(x)?'':'sym'}">${x}</div>`);
+    html += `<div>${finals[i]}</div>`;
+    st.innerHTML = html;
+  });
+  $('arm').addEventListener('click', async () => {
+    const arm = $('arm'); if (arm.disabled) return;
+    arm.disabled = true; arm.classList.add('pull');
+    setTimeout(() => arm.classList.remove('pull'), 450);
+    await wait(250);
+    strips.forEach((st, i) => {
+      const n = st.children.length - 1;
+      st.style.transition = 'none'; st.style.transform = 'translateY(0)';
+      void st.offsetHeight;
+      st.style.transition = `transform ${1.6 + i * .7}s cubic-bezier(.15,.6,.25,1.04)`;
+      st.style.transform = `translateY(${-n * H_}px)`;
+    });
+    await wait(1600 + 2 * 700 + 150);
+    const w = document.querySelector('.window'); w.classList.add('win');
+    const r = w.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top, 200);
+    $('cardAmt').textContent = '$400';
+    $('headline').innerHTML = 'Happy Birthday! You got <span class="money">$400 waffle bucks!</span>';
+    await wait(500);
+    const c = $('cont'); c.hidden = false; c.classList.add('reveal'); c.focus({ preventScroll: true });
   });
 
   /* ---------- Scene 2 ---------- */
