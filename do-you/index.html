@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Do you like me?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    background:radial-gradient(circle at 50% 40%,#ffd6e7 0%,#ffb8d4 55%,#ff9fc4 100%);
+    color:#7a1235;overflow:hidden;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .balloon{position:absolute;bottom:-200px;will-change:transform;animation:rise linear forwards}
+  .balloon svg{display:block;animation:sway ease-in-out infinite alternate}
+  @keyframes rise{to{transform:translateY(calc(-100vh - 260px))}}
+  @keyframes sway{from{transform:translateX(-14px) rotate(-5deg)}to{transform:translateX(14px) rotate(5deg)}}
+
+  .card{
+    position:relative;z-index:1;text-align:center;
+    background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border:2px solid rgba(255,255,255,.8);border-radius:28px;
+    padding:48px 44px;max-width:560px;width:calc(100% - 32px);
+    box-shadow:0 20px 60px rgba(196,30,80,.18);
+  }
+  h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(2.2rem,6vw,3.4rem);margin-bottom:32px;color:#b0144a}
+  .choices{display:flex;flex-direction:column;gap:16px;align-items:center}
+  .choice{
+    display:inline-flex;align-items:center;gap:14px;
+    font:700 1.1rem 'Nunito',system-ui,sans-serif;color:#7a1235;
+    background:#fff;border:2px solid #ff8fb6;border-radius:16px;
+    padding:14px 22px;cursor:pointer;user-select:none;-webkit-user-select:none;
+    box-shadow:0 6px 18px rgba(196,30,80,.12);
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .choice:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(196,30,80,.2)}
+  .box{width:26px;height:26px;flex:0 0 26px;border:2.5px solid #e0336f;border-radius:7px;display:grid;place-items:center;background:#fff;transition:background .15s}
+  .box svg{width:16px;height:16px;opacity:0;transform:scale(.4);transition:all .2s ease}
+  .choice.checked .box{background:#e0336f}
+  .choice.checked .box svg{opacity:1;transform:scale(1)}
+  #no{pointer-events:none;z-index:5;cursor:default}
+  #no.loose{position:fixed;margin:0;transition:left .16s ease-out,top .16s ease-out}
+  @media (prefers-reduced-motion:reduce){.balloon svg{animation:none}#no.loose{transition:none}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+
+<main class="card">
+  <h1>Do you like me?</h1>
+  <div class="choices">
+    <button class="choice" id="yes" type="button">
+      <span class="box"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+      Yes, and I admit that you're perfect for me
+    </button>
+    <button class="choice" id="no" type="button" tabindex="-1" aria-hidden="true">
+      <span class="box"></span>
+      Not like that
+    </button>
+  </div>
+</main>
+
+<script>
+/* ---------- Heart balloons ---------- */
+(function(){
+  const sky=document.getElementById('sky');
+  const heart=(w,o)=>`<svg width="${w}" height="${w*1.9}" viewBox="0 0 100 190" style="opacity:${o};animation-duration:${(2.5+Math.random()*2).toFixed(2)}s">
+    <path d="M50 88 C20 66 4 48 4 30 C4 14 16 4 29 4 C39 4 46 10 50 18 C54 10 61 4 71 4 C84 4 96 14 96 30 C96 48 80 66 50 88Z" fill="#e8173f"/>
+    <path d="M24 18 C18 22 15 28 16 34" stroke="#fff" stroke-opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M46 88 L54 88 L50 95Z" fill="#c4102f"/>
+    <path d="M50 95 C42 115 58 135 48 155 C42 168 54 178 50 188" stroke="#c4102f" stroke-opacity=".7" stroke-width="1.6" fill="none"/>
+  </svg>`;
+  function spawn(initial){
+    const b=document.createElement('div');b.className='balloon';
+    const w=34+Math.random()*52, dur=12+Math.random()*12;
+    b.style.left=(Math.random()*100)+'vw';
+    b.style.animationDuration=dur+'s';
+    if(initial) b.style.animationDelay=(-Math.random()*dur)+'s';
+    b.innerHTML=heart(w,(0.3+Math.random()*0.3).toFixed(2));
+    b.addEventListener('animationend',e=>{if(e.target===b)b.remove()});
+    sky.appendChild(b);
+  }
+  for(let i=0;i<16;i++) spawn(true);
+  setInterval(()=>{ if(sky.childElementCount<26) spawn(false); },1100);
+})();
+
+/* ---------- Subtle "wrong answer" buzzer ---------- */
+let ctx=null, lastBuzz=0;
+function audio(){ if(!ctx){ try{ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(ctx&&ctx.state==='suspended') ctx.resume(); return ctx; }
+function buzz(){
+  const now=performance.now(); if(now-lastBuzz<300) return; lastBuzz=now;
+  const a=ctx; if(!a) return;
+  if(a.state!=='running'){ a.resume().then(()=>{ if(a.state==='running') play(a); }).catch(()=>{}); return; }
+  play(a);
+}
+function play(a){
+  const t=a.currentTime, g=a.createGain(), f=a.createBiquadFilter();
+  f.type='lowpass'; f.frequency.value=900;
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.07,t+0.015);
+  g.gain.setValueAtTime(0.07,t+0.2);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.32);
+  [110,116].forEach(fr=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(f);o.start(t);o.stop(t+0.34);});
+  f.connect(g).connect(a.destination);
+}
+
+/* ---------- Runaway "Not like that" ---------- */
+const no=document.getElementById('no'), yes=document.getElementById('yes');
+const PAD=70;           // how close the cursor may get before it bolts
+let lastRect=null;
+
+function near(x,y,r,m){ return x>r.left-m && x<r.right+m && y>r.top-m && y<r.bottom+m; }
+function overlap(a,b,m){ return !(a.right+m<b.left||a.left-m>b.right||a.bottom+m<b.top||a.top-m>b.bottom); }
+
+function dodge(cx,cy){
+  const r=no.getBoundingClientRect(); lastRect=r;
+  if(!no.classList.contains('loose')){
+    const ph=document.createElement('div'); ph.style.height=r.height+'px'; no.before(ph); // keep layout steady
+    document.body.appendChild(no); // escape the card (backdrop-filter traps position:fixed)
+    no.style.left=r.left+'px'; no.style.top=r.top+'px'; no.style.width=r.width+'px';
+    no.classList.add('loose'); void no.offsetWidth;
+  }
+  const W=innerWidth, H=innerHeight, w=r.width, h=r.height, edge=12;
+  const yr=yes.getBoundingClientRect();
+  let best=null,bestD=-1;
+  for(let i=0;i<40;i++){
+    const x=edge+Math.random()*Math.max(1,W-w-edge*2), y=edge+Math.random()*Math.max(1,H-h-edge*2);
+    const cand={left:x,top:y,right:x+w,bottom:y+h};
+    if(overlap(cand,yr,20)) continue;
+    const d=Math.hypot(x+w/2-cx,y+h/2-cy);
+    if(d>Math.min(W,H)*0.45){best=cand;break;}
+    if(d>bestD){bestD=d;best=cand;}
+  }
+  if(best){ no.style.left=best.left+'px'; no.style.top=best.top+'px'; }
+  buzz();
+}
+
+document.addEventListener('pointermove',e=>{
+  if(near(e.clientX,e.clientY,no.getBoundingClientRect(),PAD)) dodge(e.clientX,e.clientY);
+},{passive:true});
+
+// Clicking/tapping toward it (or where it just was) – unlocks audio, buzzes, and it runs again
+document.addEventListener('pointerdown',e=>{
+  audio();
+  const r=no.getBoundingClientRect();
+  const aimed=near(e.clientX,e.clientY,r,PAD+40)||(lastRect&&near(e.clientX,e.clientY,lastRect,30));
+  if(aimed && !yes.contains(e.target)){ lastBuzz=0; dodge(e.clientX,e.clientY); }
+});
+document.addEventListener('keydown',audio,{once:true});
+document.addEventListener('touchend',audio,{passive:true}); // iOS audio unlock
+addEventListener('resize',()=>{ if(no.classList.contains('loose')){const r=no.getBoundingClientRect(); if(r.right>innerWidth||r.bottom>innerHeight) dodge(innerWidth/2,innerHeight/2);} });
+
+/* ---------- Yes ---------- */
+yes.addEventListener('click',()=>{
+  yes.classList.add('checked');
+  setTimeout(()=>{ location.href='/do-you/yes/'; },550);
+});
+</script>
+</body>
+</html>

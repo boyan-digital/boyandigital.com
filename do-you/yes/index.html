@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>Thank you 💗</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    background:radial-gradient(circle at 50% 40%,#ffd6e7 0%,#ffb8d4 55%,#ff9fc4 100%);
+    color:#7a1235;overflow:hidden;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+  }
+  #sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .balloon{position:absolute;bottom:-200px;will-change:transform;animation:rise linear forwards}
+  .balloon svg{display:block;animation:sway ease-in-out infinite alternate}
+  @keyframes rise{to{transform:translateY(calc(-100vh - 260px))}}
+  @keyframes sway{from{transform:translateX(-14px) rotate(-5deg)}to{transform:translateX(14px) rotate(5deg)}}
+  .card{
+    position:relative;z-index:1;text-align:center;
+    background:rgba(255,255,255,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border:2px solid rgba(255,255,255,.8);border-radius:28px;
+    padding:52px 44px;max-width:620px;width:calc(100% - 32px);
+    box-shadow:0 20px 60px rgba(196,30,80,.18);
+    animation:pop .7s cubic-bezier(.2,1.4,.4,1) both;
+  }
+  @keyframes pop{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
+  .big{font-size:3rem;margin-bottom:12px;animation:beat 1.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+  h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(2rem,5.5vw,3rem);color:#b0144a;margin-bottom:18px}
+  p{font-size:clamp(1.1rem,3vw,1.35rem);line-height:1.6;font-weight:700}
+  @media (prefers-reduced-motion:reduce){.balloon svg,.big{animation:none}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main class="card">
+  <div class="big" aria-hidden="true">💗</div>
+  <h1>Thank you, and I agree.</h1>
+  <p>I enjoy spending time with you and will continue to do so as long as I can.</p>
+</main>
+<script>
+(function(){
+  const sky=document.getElementById('sky');
+  const heart=(w,o)=>`<svg width="${w}" height="${w*1.9}" viewBox="0 0 100 190" style="opacity:${o};animation-duration:${(2.5+Math.random()*2).toFixed(2)}s">
+    <path d="M50 88 C20 66 4 48 4 30 C4 14 16 4 29 4 C39 4 46 10 50 18 C54 10 61 4 71 4 C84 4 96 14 96 30 C96 48 80 66 50 88Z" fill="#e8173f"/>
+    <path d="M24 18 C18 22 15 28 16 34" stroke="#fff" stroke-opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M46 88 L54 88 L50 95Z" fill="#c4102f"/>
+    <path d="M50 95 C42 115 58 135 48 155 C42 168 54 178 50 188" stroke="#c4102f" stroke-opacity=".7" stroke-width="1.6" fill="none"/>
+  </svg>`;
+  function spawn(initial){
+    const b=document.createElement('div');b.className='balloon';
+    const w=34+Math.random()*52, dur=10+Math.random()*10;
+    b.style.left=(Math.random()*100)+'vw';
+    b.style.animationDuration=dur+'s';
+    if(initial) b.style.animationDelay=(-Math.random()*dur)+'s';
+    b.innerHTML=heart(w,(0.3+Math.random()*0.3).toFixed(2));
+    b.addEventListener('animationend',e=>{if(e.target===b)b.remove()});
+    sky.appendChild(b);
+  }
+  for(let i=0;i<22;i++) spawn(true);
+  setInterval(()=>{ if(sky.childElementCount<32) spawn(false); },800);
+})();
+</script>
+</body>
+</html>
