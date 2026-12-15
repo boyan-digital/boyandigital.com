@@ -34,7 +34,7 @@
     box-shadow:0 20px 60px rgba(196,30,80,.18);
   }
   h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(2.2rem,6vw,3.4rem);margin-bottom:32px;color:#b0144a}
-  .choices{display:flex;flex-direction:column;gap:16px;align-items:center}
+  .choices{display:flex;flex-direction:column;gap:56px;align-items:center}
   .choice{
     display:inline-flex;align-items:center;gap:14px;
     font:700 1.1rem 'Nunito',system-ui,sans-serif;color:#7a1235;
@@ -136,7 +136,7 @@ function dodge(cx,cy){
   for(let i=0;i<40;i++){
     const x=edge+Math.random()*Math.max(1,W-w-edge*2), y=edge+Math.random()*Math.max(1,H-h-edge*2);
     const cand={left:x,top:y,right:x+w,bottom:y+h};
-    if(overlap(cand,yr,20)) continue;
+    if(overlap(cand,yr,PAD+30)) continue;
     const d=Math.hypot(x+w/2-cx,y+h/2-cy);
     if(d>Math.min(W,H)*0.45){best=cand;break;}
     if(d>bestD){bestD=d;best=cand;}
@@ -145,7 +145,10 @@ function dodge(cx,cy){
   buzz();
 }
 
+function onYes(x,y){ return near(x,y,yes.getBoundingClientRect(),4); }
+
 document.addEventListener('pointermove',e=>{
+  if(onYes(e.clientX,e.clientY)) return; // Yes is a safe zone
   if(near(e.clientX,e.clientY,no.getBoundingClientRect(),PAD)) dodge(e.clientX,e.clientY);
 },{passive:true});
 
@@ -154,7 +157,7 @@ document.addEventListener('pointerdown',e=>{
   audio();
   const r=no.getBoundingClientRect();
   const aimed=near(e.clientX,e.clientY,r,PAD+40)||(lastRect&&near(e.clientX,e.clientY,lastRect,30));
-  if(aimed && !yes.contains(e.target)){ lastBuzz=0; dodge(e.clientX,e.clientY); }
+  if(aimed && !yes.contains(e.target) && !onYes(e.clientX,e.clientY)){ lastBuzz=0; dodge(e.clientX,e.clientY); }
 });
 document.addEventListener('keydown',audio,{once:true});
 document.addEventListener('touchend',audio,{passive:true}); // iOS audio unlock
